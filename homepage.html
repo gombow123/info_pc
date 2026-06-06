@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#066906">
+  <title>Info PC</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="manifest" href="manifest.json">
+  </head>
+<body>
+  <header>
+    <h1>🖥️ INFO PC</h1>
+  </header>
+
+  <nav>
+    <a href="homepage.html">Inicio</a>
+    <a href="nav_productos.html">Productos</a>
+    <a href="nav_marcas.html">Marcas</a>
+    <a href="nav_inventario.html">Inventario</a>
+    <button class="logout-button" type="button" onclick="logout()">Salir</button>
+  </nav>
+
+  <main>
+    <!-- Carrusel -->
+    <section class="carrusel-container">
+      <div class="carrusel">
+        
+        <div class="carrusel-slide fade">
+          <img src="img/compu_baner2.png" alt="Banner 2">
+        </div>
+        
+        <div class="carrusel-slide fade">
+          <img src="img/compu_baner4.png" alt="Banner 4">
+        </div>
+        <div class="carrusel-slide fade">
+          <img src="img/compu_baner5.png" alt="Banner 5">
+        </div>
+
+        <!-- Botones de navegación -->
+        <a class="carrusel-prev" onclick="cambiarSlide(-1)">&#10094;</a>
+        <a class="carrusel-next" onclick="cambiarSlide(1)">&#10095;</a>
+      </div>
+
+      <!-- Puntos indicadores -->
+      <div class="carrusel-dots">
+        
+        <span class="dot" onclick="currentSlide(2)"></span>
+        
+        <span class="dot" onclick="currentSlide(4)"></span>
+        <span class="dot" onclick="currentSlide(5)"></span>
+      </div>
+    </section>
+    <h1 class="titulo">BIENVENIDO A INFO PC</h1>
+    <section class="galeria">
+      <img src="img/cpu.png" alt="Computadora Gamer">
+      <img src="img/pc.png" alt="Laptop de Oficina">
+      <img src="img/teclado.png" alt="Accesorios Tecnológicos">
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-row">
+      <div class="footer-contact">
+        <p><strong>Contacto</strong></p>
+        <p>Teléfono: <a href="tel:+34123456789">+34 123 456 789</a></p>
+        <p>Email: <a href="mailto:info@tiendatech.com">info@tiendatech.com</a></p>
+        <p>Dirección: Calle Tecnológica 45, Madrid, España</p>
+        <p>Horario: Lunes a Viernes, 09:00 - 18:00</p>
+      </div>
+      <div class="footer-images">
+        <img src="img/redes_facebook.png" alt="Contacto 1">
+        <img src="img/redes_whatsapp.png" alt="Contacto 2">
+        <img src="img/redes_instagram.png" alt="Contacto 3">
+      </div>
+    </div>
+    <p class="footer-copy">&copy; 2026 Tienda Tech - Todos los derechos reservados</p>
+  </footer>
+
+  <script>
+    if (!localStorage.getItem('loggedIn')) {
+      window.location.href = 'login.html';
+    }
+
+    let slideIndex = 1;
+
+    function cambiarSlide(n) {
+      mostrarSlide((slideIndex += n));
+    }
+
+    function currentSlide(n) {
+      mostrarSlide((slideIndex = n));
+    }
+
+    function mostrarSlide(n) {
+      const slides = document.getElementsByClassName("carrusel-slide");
+      const dots = document.getElementsByClassName("dot");
+
+      if (n > slides.length) {
+        slideIndex = 1;
+      }
+      if (n < 1) {
+        slideIndex = slides.length;
+      }
+
+      for (let i = 0; i < slides.length; i++) {
+        slides[i].classList.remove("active");
+      }
+      for (let i = 0; i < dots.length; i++) {
+        dots[i].classList.remove("active");
+      }
+
+      slides[slideIndex - 1].classList.add("active");
+      dots[slideIndex - 1].classList.add("active");
+    }
+
+    // Mostrar el primer slide al cargar
+    mostrarSlide(slideIndex);
+
+    // Avance automático cada 5 segundos
+    setInterval(() => {
+      cambiarSlide(1);
+    }, 5000);
+
+    function logout() {
+      localStorage.removeItem('loggedIn');
+      window.location.href = 'login.html';
+    }
+
+  </script>
+</body>
+</html>

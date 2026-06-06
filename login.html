@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#066906">
+    <title>Ingresar - Tienda Tech</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="description" content="Formulario de ingreso de usuario">
+    </head>
+<body>
+    <main>
+        <section class="login-container">
+            <form class="login-form" action="/login" method="post" aria-label="Formulario de inicio de sesión">
+                <h2>Ingresar</h2>
+
+                <label for="usuario">Usuario</label>
+                <input id="usuario" name="usuario" type="text" placeholder="Tu usuario" required autocomplete="username">
+
+                <label for="contrasena">Contraseña</label>
+                <input id="contrasena" name="contrasena" type="password" placeholder="Tu contraseña" required autocomplete="current-password">
+
+                <button type="submit">Ingresar</button>
+                <p id="login-message" class="login-message"></p>
+            </form>
+        </section>
+    </main>
+
+    <script>
+      const form = document.querySelector('.login-form');
+      const messageEl = document.getElementById('login-message');
+
+      form.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        messageEl.textContent = '';
+
+        const usuario = document.getElementById('usuario').value.trim();
+        const contrasena = document.getElementById('contrasena').value;
+
+        try {
+          const response = await fetch('/login', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ usuario, password: contrasena }),
+          });
+
+          const result = await response.json();
+          if (response.ok && result.success) {
+            localStorage.setItem('loggedIn', 'true');
+            window.location.href = 'homepage.html';
+          } else {
+            messageEl.textContent = 'Usuario o contraseña incorrectos';
+          }
+        } catch (error) {
+          messageEl.textContent = 'No se pudo conectar con el servidor';
+        }
+      });
+    </script>
+</body>
+</html>

@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inventario</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header>
+    <h1>🖥️ INFO PC</h1>
+  </header>
+
+  <nav>
+    <a href="homepage.html">Inicio</a>
+    <a href="nav_productos.html">Productos</a>
+    <a href="nav_marcas.html">Marcas</a>
+    <a href="nav_inventario.html">Inventario</a>
+    <button class="logout-button" type="button" onclick="logout()">Salir</button>
+  </nav>
+  <main>
+    <section class="inventario-top">
+      <form class="inventario-form" action="#" method="post" aria-label="Formulario de inventario">
+        <label for="nombre">Nombre del producto</label>
+        <input id="nombre" name="nombre" type="text" placeholder="Nombre" required>
+
+        <label for="marca">Marca</label>
+        <input id="marca" name="marca" type="text" placeholder="Marca" required>
+
+        <label for="cantidad">Cantidad</label>
+        <input id="cantidad" name="cantidad" type="number" min="0" value="1" required>
+
+        <button type="submit">Registrar</button>
+      </form>
+    </section>
+    <!-- Lista de inventario -->
+    <section class="inventario-list">
+      <h2 class="Titulo_Inventario">LISTA DE PRODUCTOS REGISTRADOS</h2>
+      <table id="inventario-table">
+        <thead>
+          <tr>
+            <th>Nombre</th>
+            <th>Marca</th>
+            <th>Cantidad</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody id="inventario-list">
+          <!-- Filas agregadas dinámicamente -->
+        </tbody>
+      </table>
+    </section>
+  </main>
+  
+  <script>
+    (function() {
+      const form = document.querySelector('.inventario-form');
+      const nombreInput = document.getElementById('nombre');
+      const marcaInput = document.getElementById('marca');
+      const cantidadInput = document.getElementById('cantidad');
+      const listaTbody = document.getElementById('inventario-list');
+
+      let inventario = JSON.parse(localStorage.getItem('inventario')) || [];
+
+      function guardarInventario() {
+        localStorage.setItem('inventario', JSON.stringify(inventario));
+      }
+
+      function renderInventario() {
+        listaTbody.innerHTML = '';
+        inventario.forEach((item, index) => {
+          const tr = document.createElement('tr');
+
+          const tdNombre = document.createElement('td');
+          tdNombre.textContent = item.nombre;
+
+          const tdMarca = document.createElement('td');
+          tdMarca.textContent = item.marca;
+
+          const tdCantidad = document.createElement('td');
+          tdCantidad.textContent = item.cantidad;
+
+          const tdAcciones = document.createElement('td');
+          const btnEliminar = document.createElement('button');
+          btnEliminar.textContent = 'Eliminar';
+          btnEliminar.className = 'btn-eliminar';
+          btnEliminar.addEventListener('click', () => {
+            inventario.splice(index, 1);
+            guardarInventario();
+            renderInventario();
+          });
+          tdAcciones.appendChild(btnEliminar);
+
+          tr.appendChild(tdNombre);
+          tr.appendChild(tdMarca);
+          tr.appendChild(tdCantidad);
+          tr.appendChild(tdAcciones);
+
+          listaTbody.appendChild(tr);
+        });
+      }
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const nuevo = {
+          nombre: nombreInput.value.trim(),
+          marca: marcaInput.value.trim(),
+          cantidad: parseInt(cantidadInput.value, 10) || 0
+        };
+        inventario.push(nuevo);
+        guardarInventario();
+        renderInventario();
+        form.reset();
+        nombreInput.focus();
+      });
+
+      // Render inicial
+      renderInventario();
+    })();
+  </script>
+</body>
+</html>
